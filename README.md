@@ -32,3 +32,15 @@ images, drop the image in `assets/images/` and copy an existing item block in
 The contact form still posts through Webflow's form handler and will stop working when
 the Webflow site/plan is cancelled. Replace it with a service like Formspree,
 FormSubmit, or Netlify-style forms before cancelling Webflow.
+
+## Removed: hidden Google Maps widget
+
+The Webflow contact page contained a map widget that was permanently hidden by CSS
+(`.map { display: none }`) yet still loaded the Google Maps API with an API key.
+The widget and key were removed during migration. If a visible map is ever wanted,
+use a keyless iframe embed:
+
+```html
+<iframe src="https://maps.google.com/maps?q=36144+Hawk+Creek+Rd+N,+Davenport,+WA&t=h&z=12&output=embed"
+        style="width:100%;height:460px;border:0" loading="lazy"></iframe>
+```
