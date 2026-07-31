@@ -27,11 +27,17 @@ There is no CMS anymore. To change the pricing table, edit `index.html`; to add 
 images, drop the image in `assets/images/` and copy an existing item block in
 `gallery/index.html` (each item is a `w-dyn-item` div).
 
-## Known caveat: contact form
+## Contact form
 
-The contact form still posts through Webflow's form handler and will stop working when
-the Webflow site/plan is cancelled. Replace it with a service like Formspree,
-FormSubmit, or Netlify-style forms before cancelling Webflow.
+The form posts to [FormSubmit](https://formsubmit.co) (no account/key needed):
+primary recipient `bergchuck7@gmail.com`, CC `dakotaberg@gmail.com`, spam guarded by a
+hidden honeypot field. After the **first** submission, FormSubmit emails the primary
+recipient a one-time activation link — click it and all later submissions arrive by
+email. Successful submits redirect to `/thanks/`.
+
+To change recipients, edit the form `action` URL and the `_cc` hidden input in
+`contact/index.html`. FormSubmit's activation email also provides a random alias
+string that can replace the raw email in the action URL to hide it from scrapers.
 
 ## Removed: hidden Google Maps widget
 
